@@ -23,9 +23,9 @@ export class UsersCachedRepository implements IUsersRepository {
   ) {}
 
   async getUserById(userId: string, options?: GetUserByIdOptions): Promise<DatabaseUser | null> {
-    const idMightExist = await this.bloomFilterService.mightExist(userId);
+    const userIdMightExist = await this.bloomFilterService.mightExist(userId);
 
-    if (!idMightExist) return null;
+    if (!userIdMightExist) return null;
 
     const userIdCacheKey = getUserCacheKey(userId);
 
